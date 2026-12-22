@@ -274,54 +274,96 @@ main {
 
 /* Skills Section */
 .secondsection {
+    width: 100%;
     margin-bottom: 5.5rem;
 }
 
 .secondsection .skills {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     gap: 1.5rem;
+    width: 100%;
 }
 
 .secondsection .skills ul {
+    position: relative;
+    min-width: 0;
     list-style: none;
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
+    background: linear-gradient(145deg, rgba(17, 22, 51, 0.85), rgba(10, 14, 36, 0.92));
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 1rem;
     padding: 1.5rem;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    transition: var(--transition-smooth);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+    overflow: hidden;
+}
+
+/* Subtle Top Accent Bar on Each Card */
+.secondsection .skills ul::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+    opacity: 0.55;
+    transition: opacity 0.35s ease;
 }
 
 .secondsection .skills ul:hover {
-    border-color: rgba(168, 85, 247, 0.4);
-    transform: translateY(-4px);
+    border-color: rgba(168, 85, 247, 0.45);
+    transform: translateY(-6px);
+    box-shadow: 0 16px 35px rgba(168, 85, 247, 0.16), 0 0 20px rgba(56, 189, 248, 0.1);
+}
+
+.secondsection .skills ul:hover::before {
+    opacity: 1;
 }
 
 .secondsection .skills li {
-    padding: 0.65rem 1rem;
-    background: rgba(255, 255, 255, 0.04);
-    border-radius: 0.5rem;
+    padding: 0.7rem 1rem;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid transparent;
+    border-radius: 0.55rem;
     font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-main);
     display: flex;
     align-items: center;
-    gap: 0.65rem;
-    transition: var(--transition-smooth);
+    gap: 0.7rem;
+    word-wrap: break-word;
+    transition: transform 0.25s ease,
+                background-color 0.25s ease,
+                border-color 0.25s ease,
+                color 0.25s ease;
 }
 
 .secondsection .skills li::before {
     content: "▹";
     color: var(--accent-cyan);
-    font-weight: bold;
+    font-size: 1.1rem;
+    font-weight: 700;
+    transition: transform 0.25s ease, color 0.25s ease;
 }
 
 .secondsection .skills li:hover {
-    background: rgba(56, 189, 248, 0.12);
-    color: var(--accent-cyan);
-    transform: translateX(4px);
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.14), rgba(168, 85, 247, 0.12));
+    border-color: rgba(56, 189, 248, 0.3);
+    color: #ffffff;
+    transform: translateX(6px);
 }
+
+.secondsection .skills li:hover::before {
+    color: var(--accent-purple);
+    transform: scale(1.25);
+}
+
 
 /* Projects Section */
 .projects ul {
